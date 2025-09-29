@@ -1,0 +1,11 @@
+Possible causes (concise, actionable):
+
+- Failed grasp / push instead of pick: the VLA may have produced a lateral approach/closure that nudged the ball but never executed a secure grasp and lift, so the ball stayed on the table. Minimal fix: use an instruction that explicitly demands a pick-and-lift (e.g., "grasp the white ball, lift it 5 cm, then place it on the pink sponge") so the model must output a lifting motion rather than a push.
+
+- Localization / depth error: from the oblique camera view the model can mis-estimate the ball–sponge alignment and drop the ball beside rather than on top. Minimal fix: give more precise spatial language ("place the ball centered on top of the pink square sponge") or improve perception (top-down camera or move sponge closer to the ball) to reduce required lateral precision.
+
+- Target ambiguity / distractors: multiple sponges (green/yellow/pink) and shapes in the scene can confuse attention to the correct pink square. Minimal fix: make the target description unique and unambiguous (e.g., "the small pink square sponge next to the purple cylinder") or temporarily remove other similar objects.
+
+- Small object / grasp geometry mismatch: the small white spherical ball is easy to miss/roll and hard for the two-pronged gripper to center. Minimal fix: specify a firm grasp and lift ("grasp firmly and lift"), or increase target size/contrast (use a larger/flat object or place ball in a shallow cup on the sponge) to reduce precision requirements.
+
+Any one of these changes (explicit pick+lift wording, clearer spatial phrasing, simplified scene, or better camera angle) will substantially raise the chance the VLA completes the intended place-on-top action.

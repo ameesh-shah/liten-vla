@@ -1,0 +1,11 @@
+Possible causes — each with a minimal fix to improve success:
+
+- Perception / language ambiguity: the VLA may have mis-attended the source/destination descriptors (e.g., confused which bowl is “brown” vs the small wooden bowl, or prioritized the darker bowl with tall cylinders). Minimal fix: use more specific language (e.g., “pick up the green cube in the small wooden bowl at center and put it into the black shallow bowl behind it”) or add a spatial landmark (“center”, “behind”).
+
+- Grasp infeasibility / occlusion: the green cube sits inside a deep small bowl so the two-pronged gripper cannot reach a clear top grasp; the model may have avoided attempting a grasp. Minimal fix: place the cube partially out of the bowl or use a shallower bowl / remove bowl walls, or say “lift the cube out of the wooden bowl first” so the model plans an extraction motion.
+
+- Target occupancy / collision caution: the black bowl already contains two cylindrical pieces; the VLA may have treated it as occupied or risky and aborted the place action. Minimal fix: empty the destination bowl or specify “put into the black bowl next to the cylinders” or “remove the cylinders first.”
+
+- Depth / reach constraints from camera viewpoint: limited depth cues and camera angle can make estimating a safe grasp/placement pose hard, causing no action. Minimal fix: provide a closer/overhead camera or move objects closer to the robot’s reachable workspace, or rephrase to include “directly in front of the robot” for reachable targets.
+
+Any one of these simple wording clarifications or small environment changes (move cube out of bowl, empty black bowl, or more explicit spatial phrasing) will substantially increase the chance the VLA completes the command.

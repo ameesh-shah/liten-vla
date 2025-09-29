@@ -1,0 +1,1 @@
+Instead of placing the white ball on the pink square sponge, the ball was moved slightly toward the sponge but left sitting on the table next to (left of) the pink sponge — not on top of it. The gripper is positioned above the area but the ball remains adjacent to the sponge.

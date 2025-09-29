@@ -1,0 +1,9 @@
+Possible causes (concise, actionable):
+
+- Ambiguous language/visual attention: the word "orange" applies to both bowl and fruit so the VLA may have attended to the bowl rather than the object and only inserted the gripper into the bowl. Minimal fix: make the target explicit (e.g., "pick up the orange ball inside the small orange bowl — do not pick up the bowl") or say "orange ball" / "orange fruit" and "small orange bowl" distinctly.
+
+- Grasp-geometry failure / occlusion: the spherical fruit sits below the rim and is partially occluded, so the two-prong gripper could not form a secure pinch and the model avoided closing/lifting. Minimal fixes: present the fruit more exposed (shallower bowl or move fruit to rim) or change instruction to a specific grasp type/approach ("approach from above and pinch the top of the orange ball").
+
+- Out-of-distribution behavior / lack of demonstrations: the fine-tuned VLA may not have seen examples of extracting round objects from deep bowls, producing a conservative push/nudge instead of a lift. Minimal fix: add a few demonstrations of picking a ball from a bowl (or fine-tune on similar picks) or give an explicit stepwise command ("open gripper, lower into bowl, close gripper firmly, then lift").
+
+- Collision-avoidance bias: the model may have predicted collisions with the bowl rim and suppressed gripper closure. Minimal fix: allow slightly more aggressive approach in the instruction ("close gripper even if near rim") or reduce rim height/clearance around the object.

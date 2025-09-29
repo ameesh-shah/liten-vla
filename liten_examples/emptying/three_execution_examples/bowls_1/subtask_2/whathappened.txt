@@ -1,0 +1,1 @@
+Failure: the arm inserted its gripper into the small orange bowl but did not lift the orange fruit. In the final image the orange plastic fruit remains in the small orange bowl (possibly nudged), and the gray bowl is unchanged (still contains the purple grapes). The object was never placed in the gray bowl.

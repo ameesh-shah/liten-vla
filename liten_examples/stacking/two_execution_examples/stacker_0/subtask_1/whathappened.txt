@@ -1,0 +1,1 @@
+The robot did not place the yellow cylinder on the green cube. Instead the yellow cylinder was moved up next to/behind the robot's gripper and is now resting against the robot wrist/mount (off the green cube). The green cube remains on the table near the right can, slightly displaced but still on the table.

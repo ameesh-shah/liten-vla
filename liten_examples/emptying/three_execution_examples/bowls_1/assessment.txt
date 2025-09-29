@@ -1,0 +1,1 @@
+The VLA mis-grounded colors/objects and executed incorrect grasps: it picked the orange block into the pink bowl, removed (and apparently dropped off‑view) the yellow cylinder instead of placing it in the gray bowl, and failed to lift the orange fruit from the small orange bowl, so the required two bowls were never emptied.

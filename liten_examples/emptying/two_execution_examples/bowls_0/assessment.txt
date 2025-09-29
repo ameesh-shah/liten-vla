@@ -1,0 +1,1 @@
+The VLA mis-attended to the containers and to grasp primitives: it either targeted or lifted the pink bowl (leaving the blue ball inside) and hovered over the small orange without executing a successful close-and-lift, so neither in‑bowl object was extracted or moved and no bowl became empty.

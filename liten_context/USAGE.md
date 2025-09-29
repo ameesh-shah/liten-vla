@@ -1,0 +1,1 @@
+This folder will be the default location for LITEN experience to be stored. To run baselines, you'll have to make additional folders with the appropriate names that are provided to the top level methods.

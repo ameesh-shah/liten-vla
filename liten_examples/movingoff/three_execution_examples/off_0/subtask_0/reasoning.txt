@@ -1,0 +1,9 @@
+Possible causes (concise, operational) and minimal fixes:
+
+1) Destination ambiguity / partial action: the VLA likely interpreted the instruction as a local move toward the green loaf (or as a nudge) rather than a full pick‑and‑place “on top of” action. Minimal fix: use an unambiguous action sequence like “pick up the pink square sponge, then place it on top of the green sponge loaf” (explicitly include “pick up” and “on top of”).
+
+2) Reachability / motion constraint: from the robot’s starting pose the green loaf may have been near or outside a comfortable reach or required a different approach path, so the policy only pulled the pink sponge partway into the reachable workspace. Minimal fix: move the green loaf closer to the robot or re-run with the sponge positioned within the robot’s demonstrated reach; alternatively add demonstrations of reaching from this pose.
+
+3) Grasp / manipulation failure: the thin sponge may have been hard to reliably grasp (slip or weak closure), so the model only nudged it forward instead of lifting and transporting it. Minimal fix: provide a short demonstration (or instruction) emphasizing a firm lift, or use a more graspable target or slightly thicker sponge to match training data.
+
+Any one of these (or a combination) could explain the observed partial push instead of a completed placement; the suggested language and small environment changes will most directly raise success probability.

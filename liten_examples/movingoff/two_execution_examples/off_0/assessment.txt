@@ -1,0 +1,1 @@
+The VLA executed pushes/partial moves instead of reliable pick‑and‑place actions for two subtasks: it only nudged the pink sponge forward and the white ball beside the sponge while successfully placing the banana on the toast, so the pink sponge and ball remain on the table and more than three objects are still directly contacting the tabletop, failing the high‑level goal.

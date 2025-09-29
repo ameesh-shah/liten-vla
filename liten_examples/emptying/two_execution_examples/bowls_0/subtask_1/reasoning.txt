@@ -1,0 +1,9 @@
+Possible causes and minimal fixes:
+
+- Failed/absent grasp primitive: the VLA moved to a pre-grasp pose but did not execute a close-and-lift (or closed with insufficient width/force). Minimal fix: make the language explicit about the manipulation step (e.g., "grasp the orange, close the gripper, then lift 10 cm") or fine-tune with demonstrations that include close-and-lift in bowls.
+
+- Bowl rim / gripper geometry prevented a successful enclosure: the two-pronged gripper could not reach around the round fruit while it sat inside the small bowl, so collision avoidance stopped a closing grasp. Minimal fix: either place the orange on the open table or change the instruction to an approach that scoops or tilts the bowl first (e.g., "take the orange out of the bowl and place it in the gray bowl").
+
+- Depth / perception error from occlusion / color similarity: the orange and the bowl are both orange, and the fruit sits below the rim, so the VLA may have mis-estimated the fruit’s depth/pose and stopped above it. Minimal fix: add an explicit contact step in the instruction ("lower until you touch the orange, then close"), move the camera or use a contrasting bowl color, or provide a short fine-tuning set with in-bowl grasps.
+
+Any one of these minimal changes (explicit "grasp and lift" language, relocating or recoloring the bowl, or adding a contact-lift demonstration) substantially increases the chance of success.

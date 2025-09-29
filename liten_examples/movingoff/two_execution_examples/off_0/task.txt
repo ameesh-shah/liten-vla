@@ -1,0 +1,1 @@
+Move the objects on the table on top one another so that at most three objects are directly in contact with the table. Do not count the clamps or bases as objects.

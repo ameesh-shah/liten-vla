@@ -1,0 +1,11 @@
+Likely causes (concise, actionable):
+
+- Mis-localization / ambiguous target: the VLA may have failed to reliably identify the small dark “black bowl” (a shallow black plate behind the yellow/orange cylinders) from the camera view, so its endpoint was incorrect. Minimal fix: make the target description unambiguous (e.g., “the small black plate behind the yellow and orange cylinders”) or reposition the black bowl to be larger/closer and with higher contrast.
+
+- Reach / collision-avoidance / kinematic limit: the planned arm trajectory toward the true black bowl may have intersected the table edge, clamps, or a forbidden zone, so the controller aborted or released the grapes earlier (they ended up at the front edge). Minimal fix: provide an obstacle-free straight path (move clamps away) or place the target bowl more centrally in the reachable workspace.
+
+- Grasp / manipulation failure with two-prong gripper: the gripper likely slipped or could not securely hold the small clustered grapes during transit and released them prematurely rather than depositing them into the bowl. Minimal fix: instruct a scooping or lower-release primitive (e.g., “scoop grapes and lower them into the black bowl”) or use a more suitable end effector / hold the grapes closer to the bowl before release.
+
+- Conflicting cues in instruction: the VLA strongly attended “from gray bowl” (which it executed) but did not reliably resolve the “black bowl” descriptor because of multiple bowls and occluding objects. Minimal fix: provide an explicit disambiguator (“put into the small black plate at the rear center”) and/or remove other similar-colored bowls/objects from the scene.
+
+Any one of these (ambiguous visual target, obstructed path, grip instability, or ambiguous language) could explain the grapes ending up at the front edge; addressing the minimal fixes above will substantially increase success rate.

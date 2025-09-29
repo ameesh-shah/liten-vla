@@ -1,0 +1,9 @@
+Likely causes:
+- Target localization error: the green cube is small and near cans/edges from the camera view, so the VLA mis-estimated the cube’s 3D position and aimed beside/behind it instead of above it.  
+- Ambiguous language + attention bias: the phrase “put the yellow cylinder on the green cube” may have been interpreted loosely (VLA attends to color/shape more than precise spatial relation), so the model moved the yellow object toward the green region rather than centering on top.  
+- Grasp/release offset and kinematics: the cylinder was grasped off-center and released without a controlled vertical lowering, causing it to end up against the robot wrist rather than on the cube; collision-avoidance/arm pose may have prevented a straight down placement.
+
+Minimal fixes to improve success:
+- Instruction: be explicit about placement and approach, e.g. “lower the yellow cylinder vertically and place it centered on top of the green cube, then open the gripper.”  
+- Environment: move the green cube farther from cans/edges and into the camera center so it’s visually larger and unoccluded.  
+- Training/system: add a few fine-tune demonstrations of precise “place on top” motions (vertical lowering and centered release) or provide a target bounding box/depth cue so the VLA can localize the cube more accurately.

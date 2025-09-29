@@ -1,0 +1,1 @@
+Move the contents of the bowls until two are empty. Objects should only be moved from one bowl to another bowl.

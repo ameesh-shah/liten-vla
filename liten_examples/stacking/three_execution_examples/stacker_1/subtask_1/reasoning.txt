@@ -1,0 +1,8 @@
+Likely causes:
+- The VLA over-weighted color ("yellow") and picked the nearest/salient yellow object (small yellow cylinder) rather than the intended object, i.e., a color-first bias and object-class confusion (toy cylinder vs metal can).
+- The small cylinder was closer/easier for the gripper and more visually distinct (uniform yellow), so the model selected it as the yellow “pineapple” referent.
+- The model’s stacking policy is not robust to shape differences: it tried to put a narrow cylinder onto the can rim and the object leaned instead of being centered.
+
+Minimal fixes to improve success:
+- Wording: make the referent unique and include shape/label/size, e.g. “pick up the pineapple can — the larger metal can labeled ‘PINEAPPLE SLICES’ on the right — and place it centered on top of the green beans can.” Or “the large yellow metal can (not the small yellow toy).”
+- Environment: remove or move the small yellow cylinder away from the table or move the pineapple can closer to the green-beans can so there are no same-color distractors.

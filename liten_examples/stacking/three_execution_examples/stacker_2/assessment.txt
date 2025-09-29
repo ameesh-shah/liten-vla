@@ -1,0 +1,1 @@
+The robot picked up the green‑beans can and placed it on the center of the purple plastic lid, then put the yellow cylindrical piece on top of that can, creating a three‑object stack (lid → can → cylinder) near the table center. The pineapple can and two small colored blocks remain to the right; the gripper and two orange clamps at the front edge constrain approach.

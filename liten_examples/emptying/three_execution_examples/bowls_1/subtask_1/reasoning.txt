@@ -1,0 +1,9 @@
+Likely causes (concise, actionable):
+
+- Color / grounding error: there was no orange cylinder on the black saucer, so the VLA either mis-classified the yellow cylinder as “orange” (camera white‑balance / color confusion) or ignored the color token and prioritized shape+location (“cylinder on black saucer”). Minimal fix: change the instruction to explicitly require a color check (e.g., “If there is no orange cylinder on the black saucer, do not move anything and report ‘not found’”) or remove/relocate other orange objects to reduce distractors.
+
+- Ambiguous fallback behavior when target absent: the model appears to default to “pick the cylinder at that location” when the specified color is not found. Minimal fix: during fine‑tuning add negative/“not present” demonstrations and an explicit conditional in the prompt (“only pick if color == orange”).
+
+- Grasp failure / placement error: the gripper likely failed to form a stable grasp or the trajectory did not place the object into the bowl (object slipped or was dropped off‑view). Minimal fix: make the cylinder easier to grasp (orient/center it), increase object size or contrast, or include a “gentle place in center of gray bowl” instruction / adjust gripper close parameters.
+
+Any one of these, or a combination, would produce the observed behavior; the smallest operational changes are to (1) require a “do nothing if not present” clause in the instruction and (2) improve color contrast or remove other orange items so the model’s color grounding is less ambiguous.

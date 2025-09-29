@@ -1,0 +1,1 @@
+Failure: the green cube remained in the small brown bowl. In both images the green cube is still inside the brown bowl and the black bowl still contains the two cylindrical pieces — nothing was transferred. The robot did not pick up or place the green cube into the black bowl.

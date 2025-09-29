@@ -1,0 +1,9 @@
+- Mis-attended destination descriptor: the VLA likely focused on the color/shape of the source (“green loaf”) and failed to reliably localize the small pink square as the place target. Minimal fix: make the target description unambiguous (e.g., “place the green loaf centered on top of the small pink square sponge near the purple cylinder”) or give a two-step command (“pick up the green loaf, then place it on the pink square sponge”).
+
+- Incomplete action sequencing / dataset bias: the model executed the learned “pick up green” subpolicy but did not execute or complete the learned “place on target” segment. Minimal fix: split the task into explicit steps (“pick up the green loaf” → wait for confirmation → “place it on the pink square”) or fine-tune with demonstrations that emphasize complete pick-and-place sequences.
+
+- Reach / motion-planning / collision avoidance limit: the robot may have judged moving the held loaf over the pink square as risky or out-of-distribution (gripper pose or reach limits) and stopped after grasping. Minimal fix: move the pink square closer to the green loaf or ensure a clear collision-free path, or provide a target waypoint (“move above the pink square at table height then lower”).
+
+- Ambiguity in preposition: “on” vs “near/next to” can be inconsistent in training; the model may interpret “put ... on” as “pick up and hold near.” Minimal fix: use unambiguous spatial language like “place directly on top of” or “cover the pink sponge with the green loaf.”
+
+- Visual occlusion / scale issues: the pink sponge is small and low-profile in the image, so the VLA may not have strong visual features to detect it robustly. Minimal fix: increase target contrast/size (use a larger or more distinctive pink object) or add a visual marker (tape or sticker) to the pink square.

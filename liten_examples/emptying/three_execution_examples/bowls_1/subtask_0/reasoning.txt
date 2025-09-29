@@ -1,0 +1,11 @@
+Likely causes (concise, actionable):
+
+- Color/attribute misbinding: under current lighting/camera the model confused yellow vs orange (or over-weighted the orange hue). Minimal fix: use clearer wording ("bright yellow cylinder") or improve illumination/camera white balance; during training include examples with similar yellow/orange distractors.
+
+- Shape/affordance bias: the rectangular block is a simpler/easier grasp for the two-pronged gripper, so the VLA preferred that object even though the instruction named a cylinder. Minimal fix: add the shape descriptor explicitly ("yellow cylinder (round, tall)"), or remove/move the block so only the cylinder sits on the saucer.
+
+- Target selection / proximity and occupancy bias: the gray bowl already contained grapes and is farther/less convenient than the pink bowl, so the policy selected the nearer/empty pink bowl. Minimal fix: specify which bowl unambiguously ("gray bowl on the right" or "empty the gray bowl first") or empty the gray bowl / move the pink bowl away.
+
+- Ambiguous scene layout / single-view occlusions: objects are clustered on the same saucer and the camera viewpoint may not clearly disambiguate them, increasing wrong-object picks. Minimal fix: increase object spacing or use a more overhead camera view; alternatively give more detailed spatial language ("the yellow cylinder in the black saucer, behind the orange block").
+
+Any one of these (or a combination) can explain the failure; minimal wording + small environmental changes above will substantially raise success chance.

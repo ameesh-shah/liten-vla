@@ -1,0 +1,12 @@
+Possible causes (concise, actionable):
+
+- Perception/occlusion: the blue block sits low inside the pink bowl so its top is partially occluded by the rim; the VLA likely failed to detect a reliable grasp target. 
+  - Minimal fixes: make the block more visible (raise it above the rim or use a shallower/transparent bowl) or reword the instruction to be explicit about the object location (e.g., “grasp the blue block that is inside the pink bowl”).
+
+- Geometry/graspability mismatch: the two-pronged gripper + learned policy may not know a robust approach to pick a small rectangular piece from inside a bowl and thus produced only a hover rather than a grasp.
+  - Minimal fixes: place the block with some free edge exposed, use a larger block, or add a short training/demo showing grasps of items inside bowls; alternatively specify the approach (e.g., “approach from above and pinch the blue block out of the pink bowl”).
+
+- Safety/kinematic avoidance / low confidence: the VLA may have predicted a rim collision or low-confidence pick and defaulted to a conservative hover instead of executing a grasp.
+  - Minimal fixes: give an explicit “pick up” command and/or provide a demonstration in this scene so the model learns a collision-safe grasp; adjust camera or bowl placement so the gripper has a clear collision-free approach.
+
+Any one of these (especially occlusion + grasp mismatch) is sufficient to explain why the arm moved into the workspace but did not pick or transfer the blue block.

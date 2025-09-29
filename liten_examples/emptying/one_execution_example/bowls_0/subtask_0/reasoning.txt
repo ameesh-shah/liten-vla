@@ -1,0 +1,12 @@
+Likely causes (concise, actionable):
+
+1. Ambiguous object/source reference — instruction only named the target ("blue block") and destination ("gray bowl") but not the source container; the VLA may have searched near the gray bowl for a blue object or picked an easy nearby object instead.  
+   - Fix: specify source and full relation, e.g. "pick up the blue block in the pink bowl and put it into the gray bowl."
+
+2. Visual/occlusion + graspability bias — the blue block is recessed inside the pink bowl and partially occluded, so the model may have favored a more salient, easy-to-grasp nearby object (the black circular tray with cylinders) rather than reach into the pink bowl.  
+   - Fix: make the blue block more exposed (place it on the table) or add “reach into the pink bowl to grasp the blue block” to force an in-bowl retrieval.
+
+3. Distractor/proximity confusion — a small round black tray sits close to the gray bowl and is visually similar in shape/color contrast, causing the VLA to treat it as the object to move toward the gray bowl.  
+   - Fix: remove or move distractor objects away from the gray bowl, or add negative constraints in the instruction: “do not move the black tray; move only the blue block.”
+
+Also helpful: use unambiguous descriptors (e.g., “blue cube”) and a camera view that clearly shows objects inside bowls.
