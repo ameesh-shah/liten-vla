@@ -1,6 +1,6 @@
 # LITEN Companion Code
 
-This repository provides the code used in Learning from Inference-Time Execution (LITEN). We provide instructions on how to adapt the code to your own hardware setup, details on the prompts used in our experiments on a DROID-like robot setup, and some pre-saved examples for you to try out LITEN yourself.
+This repository provides the code used in [Learning from Inference-Time Execution (LITEN)](https://arxiv.org/abs/2510.19752). We provide instructions on how to adapt the code to your own hardware setup, details on the prompts used in our experiments on a DROID-like robot setup, and some pre-saved examples for you to try out LITEN yourself.
 
 ## Installation
 
